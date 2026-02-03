@@ -1,0 +1,14 @@
+pandas
+openpyxl
+python-dotenv
+openai
+reportlab
+flask
+nltk
+scikit-learn
+pyspellchecker
+python-dotenv
+psycopg2-binary
+Flask
+gunicorn
+psycopg2-binary

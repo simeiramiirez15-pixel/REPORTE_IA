@@ -1,0 +1,170 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* BODY */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.login-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* ======================
+   COLUMNA IZQUIERDA
+   ====================== */
+.login-box {
+    width: 40%;
+    background-color: #ffffff;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* LOGO */
+.logo {
+    width: 170px;
+    margin: 0 auto 35px auto;
+    display: block;
+}
+
+
+/* TÍTULO */
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    color: #1f3c88;
+    margin-bottom: 6px;
+}
+
+/* SUBTÍTULO */
+.subtitle {
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* FORMULARIO */
+form label {
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+    color: #333;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* BOTÓN */
+form button {
+    background-color: #2fa84f;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+form button:hover {
+    background-color: #279246;
+}
+
+/* ======================
+   COLUMNA DERECHA
+   ====================== */
+.login-image {
+    width: 60%;
+    background-image: url("/static/img/login_image.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* ======================
+   RESPONSIVE
+   ====================== */
+@media (max-width: 900px) {
+    .login-image {
+        display: none;
+    }
+
+    .login-box {
+        width: 100%;
+        padding: 40px;
+    }
+}
+
+
+/* ======================
+   MODAL DE MENSAJES
+   ====================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    font-family: 'Inter', sans-serif;
+}
+
+.modal-box p {
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: #333;
+}
+
+.modal-box button {
+    background-color: #2fa84f;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.modal-box button:hover {
+    background-color: #279246;
+}
+
+
+.modal-box.error {
+    border-top: 5px solid #dc3545;
+}
+
+.modal-box.success {
+    border-top: 5px solid #2fa84f;
+}

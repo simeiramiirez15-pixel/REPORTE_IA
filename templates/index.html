@@ -1,0 +1,48 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Reportes</h1>
+
+    <!-- BOTÓN CREAR -->
+    <a href="{{ url_for('crear_reporte') }}" class="btn btn-success">
+        ➕ Crear nuevo reporte
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Área / Planta</th>
+            <th>Novedad del día</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if reportes %}
+            {% for r in reportes %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.fecha.strftime('%d/%m/%Y') if r.fecha }}</td>
+                <td>{{ r.area }}</td>
+                <td>{{ r.novedad[:60] }}...</td>
+                <td>
+                    <a href="{{ url_for('ver_reporte', id=r.id) }}" class="btn btn-sm btn-info">
+                        👁 Ver
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center text-muted">
+                No hay reportes registrados
+            </td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

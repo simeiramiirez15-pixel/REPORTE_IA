@@ -1,0 +1,68 @@
+<table class="tabla-reporte">
+
+<tr class="titulo"><th colspan="2">1. Novedad del día</th></tr>
+<tr><td colspan="2">{{ r.novedad or "—" }}</td></tr>
+
+<tr class="titulo"><th colspan="2">Observaciones</th></tr>
+<tr><td colspan="2">{{ r.observaciones or "—" }}</td></tr>
+
+<tr class="titulo"><th colspan="2">Acciones implementadas</th></tr>
+<tr><td colspan="2">{{ r.acciones_novedad or "—" }}</td></tr>
+
+<tr class="titulo"><th colspan="2">2. Problema presentado</th></tr>
+<tr><td colspan="2">{{ r.problema or "—" }}</td></tr>
+
+<tr>
+  <th>Causa</th>
+  <td>{{ r.causa or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Acciones</th>
+  <td>{{ r.acciones_problema or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Responsable</th>
+  <td>{{ r.responsable_problema or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Plazo</th>
+  <td>{{ r.plazo_problema or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Estatus</th>
+  <td>{{ r.status_problema or "—" }}</td>
+</tr>
+
+<tr class="titulo"><th colspan="2">3. Necesidades</th></tr>
+<tr><td colspan="2">{{ r.necesidad or "—" }}</td></tr>
+
+<tr>
+  <th>Impacto esperado</th>
+  <td>{{ r.impacto_esperado or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Apoyo requerido</th>
+  <td>{{ r.apoyo_requerido or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Responsable</th>
+  <td>{{ r.responsable_necesidad or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Plazo</th>
+  <td>{{ r.plazo_necesidad or "—" }}</td>
+</tr>
+
+<tr>
+  <th>Estatus</th>
+  <td>{{ r.status_necesidad or "—" }}</td>
+</tr>
+
+</table>

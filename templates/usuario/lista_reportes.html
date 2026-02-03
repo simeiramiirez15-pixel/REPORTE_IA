@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Reportes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Mis Reportes Enviados</h1>
+    <p class="descripcion">
+        A continuación se muestran los reportes que has enviado.
+        Todos los reportes fueron corregidos automáticamente antes de guardarse.
+    </p>
+
+    <!-- 🔙 ACCIONES SUPERIORES -->
+    <div class="acciones-superiores">
+        <a href="{{ url_for('dashboard_usuario') }}" class="btn-secundario">
+            ← Volver al dashboard
+        </a>
+
+        <a href="{{ url_for('nuevo_reporte_usuario') }}" class="btn-principal">
+            + Nuevo reporte
+        </a>
+    </div>
+
+    <!-- 📋 TABLA DE REPORTES -->
+    {% if reportes %}
+        <table class="tabla-reportes">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fecha</th>
+                    <th>Área</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reporte in reportes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ reporte.fecha_creacion.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>{{ reporte.area }}</td>
+                    <td class="texto-corto">
+                        {{ reporte.resultado }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="mensaje-vacio">
+            <p>No has enviado ningún reporte todavía.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

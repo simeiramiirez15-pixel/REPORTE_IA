@@ -1,0 +1,32 @@
+.tabla-reportes {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-reportes th,
+.tabla-reportes td {
+    padding: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.estatus.finalizado {
+    background: #c8f7c5;
+    font-weight: bold;
+}
+
+.estatus.en-proceso {
+    background: #ffeaa7;
+    font-weight: bold;
+}
+
+.estatus.no-iniciado {
+    background: #fab1a0;
+    font-weight: bold;
+}
+
+.filtros {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}

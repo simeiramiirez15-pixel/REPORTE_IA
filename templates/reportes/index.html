@@ -1,0 +1,72 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<h1>Reportes</h1>
+
+<!-- ================= FILTROS ================= -->
+<form method="GET" class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <label>Día</label>
+        <input type="date" name="dia" class="form-control" value="{{ request.args.get('dia','') }}">
+    </div>
+
+    <div class="col-md-3">
+        <label>Mes</label>
+        <input type="month" name="mes" class="form-control" value="{{ request.args.get('mes','') }}">
+    </div>
+
+    <div class="col-md-3">
+        <label>Año</label>
+        <input type="number" name="anio" class="form-control" placeholder="2025" value="{{ request.args.get('anio','') }}">
+    </div>
+
+    <div class="col-md-3">
+        <label>Área / Planta</label>
+        <input type="text" name="area" class="form-control" placeholder="Producción">
+    </div>
+
+    <div class="col-md-6">
+        <label>Novedad del día</label>
+        <input type="text" name="novedad" class="form-control" placeholder="Buscar en novedad...">
+    </div>
+
+    <div class="col-md-6 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary me-2">🔍 Buscar</button>
+        <a href="{{ url_for('reportes') }}" class="btn btn-secondary">Limpiar</a>
+    </div>
+
+</form>
+
+<!-- ================= TABLA ================= -->
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Planta / Área</th>
+            <th>Novedad del día</th>
+            <th>Usuario</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reportes %}
+        <tr>
+            <td>{{ r.fecha.strftime('%d/%m/%Y') }}</td>
+            <td>{{ r.area }}</td>
+            <td>{{ r.novedad[:80] }}...</td>
+            <td>{{ r.usuario }}</td>
+            <td>
+                <a href="{{ url_for('ver_reporte', id=r.id) }}" class="btn btn-sm btn-info">👁 Ver</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center">No se encontraron reportes</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h2 { border-bottom: 2px solid #333; }
+        .section { margin-bottom: 20px; }
+        .label { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<img src="/static/img/logo_oleopalma.png" width="180">
+
+<h2>Reporte Diario Operativo</h2>
+
+<div class="section">
+    <p><span class="label">Fecha:</span> {{ r.fecha_hora }}</p>
+    <p><span class="label">Planta / Área:</span> {{ r.planta_area }}</p>
+</div>
+
+<div class="section">
+    <h3>Novedad</h3>
+    <p>{{ r.novedad }}</p>
+</div>
+
+<div class="section">
+    <h3>Problema</h3>
+    <p>{{ r.problema }}</p>
+</div>
+
+<div class="section">
+    <h3>Necesidad</h3>
+    <p>{{ r.necesidad }}</p>
+</div>
+
+</body>
+</html>

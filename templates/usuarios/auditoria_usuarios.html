@@ -1,0 +1,45 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Auditoría de usuarios{% endblock %}
+
+{% block content %}
+
+<h2 class="titulo-seccion">Auditoría de usuarios</h2>
+
+<div class="card tabla-responsive">
+    <table class="tabla-reportes">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Creado por</th>
+                <th>Fecha creación</th>
+                <th>Modificado por</th>
+                <th>Fecha modificación</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in auditoria %}
+            <tr>
+                <td>{{ a.correo }}</td>
+                <td>{{ a.creado_por or "—" }}</td>
+                <td>{{ a.fecha_creacion.strftime("%d/%m/%Y %H:%M") }}</td>
+                <td>{{ a.modificado_por or "—" }}</td>
+                <td>
+                    {% if a.fecha_modificacion %}
+                        {{ a.fecha_modificacion.strftime("%d/%m/%Y %H:%M") }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="sin-datos">
+                    No hay movimientos registrados
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

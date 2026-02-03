@@ -1,0 +1,282 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+
+<h2 class="titulo-seccion">Gestión de usuarios</h2>
+
+<div class="card">
+
+    <!-- ================= FILTROS ================= -->
+    <form method="GET" class="filtros-card">
+
+        <div class="filtros-grid">
+
+            <div class="campo">
+                <label>Buscar</label>
+                <input type="text"
+                       name="buscar"
+                       placeholder="Correo, nombre o RFC"
+                       value="{{ request.args.get('buscar','') }}">
+            </div>
+
+            <div class="campo">
+                <label>Rol</label>
+                <select name="rol">
+                    <option value="">Todos</option>
+                    <option value="admin"
+                        {% if request.args.get('rol') == 'admin' %}selected{% endif %}>
+                        Administrador
+                    </option>
+                    <option value="usuario"
+                        {% if request.args.get('rol') == 'usuario' %}selected{% endif %}>
+                        Usuario
+                    </option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Estado</label>
+                <select name="estado">
+                    <option value="">Todos</option>
+                    <option value="activo"
+                        {% if request.args.get('estado') == 'activo' %}selected{% endif %}>
+                        Activo
+                    </option>
+                    <option value="inactivo"
+                        {% if request.args.get('estado') == 'inactivo' %}selected{% endif %}>
+                        Inactivo
+                    </option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Ingreso desde</label>
+                <input type="date"
+                       name="fecha_inicio"
+                       value="{{ request.args.get('fecha_inicio','') }}">
+            </div>
+
+            <div class="campo">
+                <label>Ingreso hasta</label>
+                <input type="date"
+                       name="fecha_fin"
+                       value="{{ request.args.get('fecha_fin','') }}">
+            </div>
+
+        </div>
+
+        <div class="acciones-filtro">
+            <button type="submit" class="btn-primary">Buscar</button>
+            <a href="{{ url_for('lista_usuarios') }}" class="btn-secondary">
+                Limpiar
+            </a>
+        </div>
+
+    </form>
+
+    <!-- ================= ACCIONES ================= -->
+    <div class="acciones-top">
+        <a href="{{ url_for('crear_usuario') }}" class="btn-primary">
+            ➕ Nuevo usuario
+        </a>
+    </div>
+
+    <!-- ================= TABLA ================= -->
+    <div class="tabla-responsive">
+        <table class="tabla-reportes">
+            <thead>
+                <tr>
+                    <th>Correo</th>
+                    <th>Nombre</th>
+                    <th>RFC</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Ingreso</th>
+                    <th>Creado por</th>
+                    <th>Modificado por</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+
+                    <td>{{ u.correo }}</td>
+
+                    <td>
+                        {{ u.nombre }} {{ u.appaterno }} {{ u.apmaterno }}
+                    </td>
+
+                    <td>{{ u.rfc }}</td>
+
+                    <td>
+                        <span class="badge badge-rol">
+                            {{ u.rol|capitalize }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if u.activo %}
+                            <span class="badge badge-activo">Activo</span>
+                        {% else %}
+                            <span class="badge badge-inactivo">Inactivo</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if u.fecha_ingreso %}
+                            {{ u.fecha_ingreso.strftime("%d/%m/%Y") }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td class="audit">
+                        {{ u.creado_por or "—" }}
+                    </td>
+
+                    <td class="audit">
+                        {{ u.modificado_por or "—" }}
+                    </td>
+
+                    <td class="acciones-tabla">
+
+                        <a href="{{ url_for('editar_usuario', id=u.id_usuario) }}"
+                           class="btn-icon"
+                           title="Editar usuario">
+                            ✏️
+                        </a>
+
+                        <a href="{{ url_for('toggle_usuario', id=u.id_usuario) }}"
+                           class="btn-icon"
+                           title="Cambiar estado"
+                           onclick="return confirm('¿Deseas cambiar el estado de este usuario?')">
+                            {% if u.activo %}🚫{% else %}✅{% endif %}
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="sin-datos">
+                        No hay usuarios registrados
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ================= ESTILOS ================= -->
+<style>
+.titulo-seccion {
+    margin-bottom: 15px;
+}
+
+/* FILTROS */
+.filtros-card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.08);
+}
+
+.filtros-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-family: Arial;
+}
+
+.acciones-filtro {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ACCIONES */
+.acciones-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+/* TABLA */
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+.acciones-tabla {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* ICONOS */
+.btn-icon {
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* BADGES */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-activo {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.badge-inactivo {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.badge-rol {
+    background: #e2e3e5;
+    color: #41464b;
+}
+
+/* AUDITORÍA */
+.audit {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .filtros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-top {
+        justify-content: center;
+    }
+}
+</style>
+
+{% endblock %}

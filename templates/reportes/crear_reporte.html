@@ -1,0 +1,168 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Nuevo Reporte{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>Reporte Diario Operativo</h1>
+
+    <!-- FORMULARIO VA A VISTA PREVIA -->
+    <form method="POST" action="{{ url_for('vista_previa_reporte') }}">
+
+        <!-- =======================
+             DATOS GENERALES
+        ======================= -->
+        <div class="form-section">
+            <h3>Datos generales</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Fecha</label>
+                    <input type="text"
+                           value="{{ fecha_actual.strftime('%d/%m/%Y') }}"
+                           readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Hora</label>
+                    <input type="text"
+                           value="{{ fecha_actual.strftime('%H:%M') }}"
+                           readonly>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Planta / Área</label>
+                <input type="text" name="planta_area" required>
+            </div>
+        </div>
+
+        <!-- =======================
+             1. NOVEDAD DEL DÍA
+        ======================= -->
+        <div class="form-section">
+            <h3>1. Novedad del día</h3>
+
+            <div class="form-group">
+                <label>1.1 ¿Cuál fue la novedad del día?</label>
+                <textarea name="novedad_dia"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>1.2 Observaciones</label>
+                <textarea name="novedad_observaciones"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>1.3 Acciones implementadas</label>
+                <textarea name="novedad_acciones"></textarea>
+            </div>
+        </div>
+
+        <!-- =======================
+             2. PROBLEMA PRESENTADO
+        ======================= -->
+        <div class="form-section">
+            <h3>2. Problema presentado</h3>
+
+            <div class="form-group">
+                <label>2.1 Descripción del problema</label>
+                <textarea name="problema_descripcion"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>2.2 Causa</label>
+                <textarea name="problema_causa"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>2.3 Acciones implementadas</label>
+                <textarea name="problema_acciones"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Responsable</label>
+                    <input type="text" name="problema_responsable">
+                </div>
+
+                <div class="form-group">
+                    <label>Plazo</label>
+                    <input type="date" name="problema_plazo">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="problema_status">
+                        <option value="">Seleccione</option>
+                        <option>Pendiente</option>
+                        <option>En proceso</option>
+                        <option>Resuelto</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- =======================
+             3. NECESIDAD
+        ======================= -->
+        <div class="form-section">
+            <h3>3. Necesidad</h3>
+
+            <div class="form-group">
+                <label>3.1 Descripción</label>
+                <textarea name="necesidad_descripcion"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>3.2 Impacto esperado</label>
+                <textarea name="necesidad_impacto"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>3.3 Apoyo requerido</label>
+                <textarea name="necesidad_apoyo"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Responsable</label>
+                    <input type="text" name="necesidad_responsable">
+                </div>
+
+                <div class="form-group">
+                    <label>Plazo</label>
+                    <input type="date" name="necesidad_plazo">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="necesidad_status">
+                        <option value="">Seleccione</option>
+                        <option>Pendiente</option>
+                        <option>En proceso</option>
+                        <option>Resuelto</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- =======================
+             ACCIONES
+        ======================= -->
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                Vista previa del reporte
+            </button>
+
+            <a href="{{ url_for('lista_reportes') }}" class="btn-secondary">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

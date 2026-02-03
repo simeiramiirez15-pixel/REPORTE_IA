@@ -1,0 +1,177 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Nuevo usuario{% endblock %}
+
+{% block content %}
+
+<h2 class="titulo-seccion">Crear nuevo usuario</h2>
+
+<form method="POST" class="card form-usuario" onsubmit="return validarFormulario()">
+
+    <div class="form-grid">
+
+        <div class="campo">
+            <label>Correo electrónico</label>
+            <input type="email"
+                   name="correo"
+                   id="correo"
+                   placeholder="usuario@empresa.com"
+                   required>
+            <small class="error" id="error-correo"></small>
+        </div>
+
+        <div class="campo">
+            <label>Contraseña</label>
+            <input type="password"
+                   name="password"
+                   id="password"
+                   placeholder="••••••••"
+                   required>
+            <small class="error" id="error-password"></small>
+        </div>
+
+        <div class="campo">
+            <label>Nombre</label>
+            <input name="nombre" required>
+        </div>
+
+        <div class="campo">
+            <label>Apellido paterno</label>
+            <input name="appaterno" required>
+        </div>
+
+        <div class="campo">
+            <label>Apellido materno</label>
+            <input name="apmaterno" required>
+        </div>
+
+        <div class="campo">
+            <label>RFC</label>
+            <input name="rfc"
+                   id="rfc"
+                   maxlength="13"
+                   placeholder="ABCD010203XYZ"
+                   required>
+            <small class="error" id="error-rfc"></small>
+        </div>
+
+        <div class="campo">
+            <label>Fecha de ingreso</label>
+            <input type="date" name="fecha_ingreso" required>
+        </div>
+
+        <div class="campo">
+            <label>Rol</label>
+            <select name="rol" required>
+                <option value="">Selecciona un rol</option>
+                <option value="admin">Administrador</option>
+                <option value="usuario">Usuario</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="acciones-form">
+        <button type="submit" class="btn-primary">💾 Guardar usuario</button>
+        <a href="{{ url_for('lista_usuarios') }}" class="btn-secondary">Cancelar</a>
+    </div>
+
+</form>
+
+<!-- ================== ESTILOS ================== -->
+<style>
+.form-usuario {
+    max-width: 900px;
+    margin: auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #1f3c88;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 12px;
+}
+
+.acciones-form {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+    .acciones-form {
+        flex-direction: column;
+    }
+}
+</style>
+
+<!-- ================== VALIDACIONES ================== -->
+<script>
+function validarFormulario() {
+
+    let valido = true;
+
+    // Limpiar errores
+    document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+    // 📧 Correo
+    const correo = document.getElementById("correo").value;
+    const regexCorreo = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    if (!regexCorreo.test(correo)) {
+        document.getElementById("error-correo").textContent =
+            "Correo inválido. Debe contener @ y dominio válido.";
+        valido = false;
+    }
+
+    // 🔐 Contraseña
+    const password = document.getElementById("password").value;
+    const regexPassword =
+        /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&._-])[A-Za-z\d@$!%*?&._-]{8,}$/;
+
+    if (!regexPassword.test(password)) {
+        document.getElementById("error-password").textContent =
+            "Mínimo 8 caracteres, 1 mayúscula, 1 número y 1 símbolo.";
+        valido = false;
+    }
+
+    // 🧾 RFC
+    const rfc = document.getElementById("rfc").value.toUpperCase();
+    const regexRFC = /^[A-Z0-9]{13}$/;
+
+    if (!regexRFC.test(rfc)) {
+        document.getElementById("error-rfc").textContent =
+            "RFC inválido. Debe tener 13 letras/números.";
+        valido = false;
+    }
+
+    return valido;
+}
+</script>
+
+{% endblock %}

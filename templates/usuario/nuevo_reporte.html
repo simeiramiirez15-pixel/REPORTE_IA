@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Reporte Operativo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Reporte Diario Operativo</h1>
+    <p class="descripcion">
+        Complete el siguiente formulario de forma clara y objetiva.
+        El reporte será corregido automáticamente antes de enviarse.
+    </p>
+
+    <!-- ✅ FORMULARIO USUARIO (ENVÍO DIRECTO) -->
+    <form method="POST"
+          action="{{ url_for('guardar_reporte_usuario') }}"
+          class="reporte-form">
+
+        <!-- 1 -->
+        <label>1. Área de trabajo</label>
+        <input type="text" name="area" required>
+
+        <!-- 2 -->
+        <label>2. Ubicación</label>
+        <input type="text" name="ubicacion">
+
+        <!-- 3 -->
+        <label>3. Actividad principal realizada</label>
+        <textarea name="actividad" rows="3"></textarea>
+
+        <!-- 4 -->
+        <label>4. Acciones específicas realizadas</label>
+        <textarea name="acciones" rows="3"></textarea>
+
+        <!-- 5 -->
+        <label>5. Equipo o maquinaria utilizada</label>
+        <textarea name="equipo" rows="2"></textarea>
+
+        <!-- 6 -->
+        <label>6. Personal involucrado</label>
+        <textarea name="personal" rows="2"></textarea>
+
+        <!-- 7 -->
+        <label>7. Materiales utilizados</label>
+        <textarea name="materiales" rows="2"></textarea>
+
+        <!-- 8 -->
+        <label>8. Condiciones del área</label>
+        <textarea name="condiciones" rows="2"></textarea>
+
+        <!-- 9 -->
+        <label>9. Tiempo estimado de ejecución</label>
+        <input type="text" name="tiempo">
+
+        <!-- 10 -->
+        <label>10. Riesgos detectados</label>
+        <textarea name="riesgos" rows="2"></textarea>
+
+        <!-- 11 -->
+        <label>11. Medidas de seguridad aplicadas</label>
+        <textarea name="seguridad" rows="2"></textarea>
+
+        <!-- 12 -->
+        <label>12. Incidencias o novedades</label>
+        <textarea name="incidencias" rows="3"></textarea>
+
+        <!-- 13 -->
+        <label>13. Acciones correctivas</label>
+        <textarea name="correctivas" rows="3"></textarea>
+
+        <!-- 14 -->
+        <label>14. Resultado de la actividad</label>
+        <textarea name="resultado" rows="3"></textarea>
+
+        <!-- 15 -->
+        <label>15. Observaciones finales</label>
+        <textarea name="observaciones" rows="3"></textarea>
+
+        <div class="acciones-form">
+            <button type="submit" class="btn-principal">
+                Enviar reporte
+            </button>
+            <a href="{{ url_for('dashboard_usuario') }}" class="btn-secundario">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

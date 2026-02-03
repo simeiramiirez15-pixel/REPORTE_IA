@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte Diario Consolidado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Reporte Diario Consolidado</h1>
+    <p>Vista ejecutiva de reportes operativos</p>
+</header>
+
+<form method="POST" style="margin:20px">
+    <button type="submit">Cargar Reportes</button>
+</form>
+
+{% for r in reportes %}
+<table class="reporte">
+    <tr class="titulo">
+        <th colspan="2">
+            Reporte de {{ r.novedad[0] if r.novedad else "Actividad Operativa" }}
+        </th>
+    </tr>
+
+    <tr>
+        <td>Fecha</td>
+        <td>{{ r.fecha[0] if r.fecha else "No especificada" }}</td>
+    </tr>
+
+    <tr>
+        <td>Hora</td>
+        <td>{{ r.hora[0] if r.hora else "No especificada" }}</td>
+    </tr>
+
+    {% if r.ubicacion %}
+    <tr>
+        <td>Ubicación</td>
+        <td>{{ r.ubicacion | join(", ") }}</td>
+    </tr>
+    {% endif %}
+
+    {% if r.acciones %}
+    <tr>
+        <td>Acciones realizadas</td>
+        <td>
+            <ul>
+            {% for a in r.acciones %}
+                <li>{{ a }}</li>
+            {% endfor %}
+            </ul>
+        </td>
+    </tr>
+    {% endif %}
+
+    <tr class="resumen">
+        <td>Resumen del reporte</td>
+        <td>
+            Durante la jornada se realizaron actividades operativas relacionadas con
+            {{ r.novedad[0] if r.novedad else "operación general" }}.
+        </td>
+    </tr>
+</table>
+{% endfor %}
+
+</body>
+</html>

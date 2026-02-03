@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Mi Perfil</h1>
+    <p class="descripcion">
+        Puedes actualizar únicamente tu información personal.
+    </p>
+
+    <!-- MENSAJES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="perfil-form">
+
+        <label>Correo electrónico</label>
+        <input type="email" value="{{ usuario.correo }}" disabled>
+
+        <label>Nombre</label>
+        <input type="text" name="nombre" value="{{ usuario.nombre }}" required>
+
+        <label>Apellido paterno</label>
+        <input type="text" name="appaterno" value="{{ usuario.appaterno }}" required>
+
+        <label>Apellido materno</label>
+        <input type="text" name="apmaterno" value="{{ usuario.apmaterno }}">
+
+        <label>Fecha de ingreso</label>
+        <input type="text" value="{{ usuario.fecha_ingreso.strftime('%d/%m/%Y') }}" disabled>
+
+        <div class="acciones-form">
+            <button type="submit" class="btn-principal">
+                Guardar cambios
+            </button>
+
+            <a href="{{ url_for('dashboard_usuario') }}" class="btn-secundario">
+                Volver
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

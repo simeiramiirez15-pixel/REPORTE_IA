@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; }
+.tabla-reporte {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla-reporte th, .tabla-reporte td {
+  border: 1px solid #000;
+  padding: 6px;
+}
+.titulo th {
+  background: #1f3c88;
+  color: white;
+  text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<h2>REPORTE</h2>
+
+<p><b>Área / Planta:</b> {{ r.planta_area }}</p>
+<p>
+<b>Fecha:</b> {{ r.fecha_hora.strftime("%d/%m/%Y") }}
+<b>Hora:</b> {{ r.fecha_hora.strftime("%H:%M") }}
+</p>
+
+{% include "reportes/_tabla_reporte.html" %}
+
+</body>
+</html>

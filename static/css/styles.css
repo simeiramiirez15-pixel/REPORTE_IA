@@ -1,0 +1,120 @@
+/* RESET BÁSICO */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* BODY */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* CONTENEDOR GENERAL */
+.login-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* =======================
+   COLUMNA IZQUIERDA
+   ======================= */
+.login-box {
+    width: 40%;
+    background-color: #ffffff;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* LOGO */
+.logo {
+    width: 170px;
+    margin-bottom: 35px;
+}
+
+/* TÍTULO */
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    color: #1f3c88;
+    margin-bottom: 6px;
+}
+
+/* SUBTÍTULO */
+.subtitle {
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* ALERTA */
+.alert {
+    background-color: #f28c28;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* FORMULARIO */
+form label {
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+    color: #333;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* BOTÓN */
+form button {
+    background-color: #2fa84f;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+form button:hover {
+    background-color: #279246;
+}
+
+/* =======================
+   COLUMNA DERECHA
+   ======================= */
+.login-image {
+    width: 60%;
+    background-image: url("/static/img/login_image.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* =======================
+   RESPONSIVE
+   ======================= */
+@media (max-width: 900px) {
+    .login-image {
+        display: none;
+    }
+
+    .login-box {
+        width: 100%;
+        padding: 40px;
+    }
+}

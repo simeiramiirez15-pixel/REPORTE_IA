@@ -1,0 +1,174 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Vista previa{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>Vista previa del reporte</h1>
+
+    <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+
+        <!-- DATOS GENERALES -->
+        <tr style="background:#b5d3f0;">
+            <th colspan="2">Área / Planta: {{ datos.planta_area }}</th>
+        </tr>
+
+        <tr>
+            <td><strong>Fecha</strong></td>
+            <td>{{ datos.fecha }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Hora</strong></td>
+            <td>{{ datos.hora }}</td>
+        </tr>
+
+        <!-- ================= NOVEDAD ================= -->
+        <tr style="background:#4f93ce; color:white;">
+            <td colspan="2"><strong>1. Novedad del día</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.novedad_dia }}</td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><strong>Observaciones</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.novedad_observaciones }}</td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><strong>Acciones implementadas</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.novedad_acciones }}</td>
+        </tr>
+
+        <!-- ================= PROBLEMA ================= -->
+        <tr style="background:#4f93ce; color:white;">
+            <td colspan="2"><strong>2. Problema presentado</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.problema_descripcion }}</td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><strong>Causa</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.problema_causa }}</td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><strong>Acciones</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.problema_acciones }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Responsable</strong></td>
+            <td>{{ datos.problema_responsable }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Plazo</strong></td>
+            <td>{{ datos.problema_plazo or "—" }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Status</strong></td>
+            <td>{{ datos.problema_status }}</td>
+        </tr>
+
+        <!-- ================= NECESIDAD ================= -->
+        <tr style="background:#4f93ce; color:white;">
+            <td colspan="2"><strong>3. Necesidad</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.necesidad_descripcion }}</td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><strong>Impacto esperado</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.necesidad_impacto }}</td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><strong>Apoyo requerido</strong></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ datos.necesidad_apoyo }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Responsable</strong></td>
+            <td>{{ datos.necesidad_responsable }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Plazo</strong></td>
+            <td>{{ datos.necesidad_plazo or "—" }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Status</strong></td>
+            <td>{{ datos.necesidad_status }}</td>
+        </tr>
+
+    </table>
+
+    <!-- ================= ACCIONES ADMIN ================= -->
+    <div class="form-actions" style="margin-top:25px;">
+
+        {% if modo_admin and previo %}
+            <!-- 🔥 ADMIN – VISTA PREVIA ANTES DE GUARDAR -->
+            <form method="POST" action="{{ url_for('crear_reporte') }}">
+                {% for k, v in datos.items() %}
+                    <input type="hidden" name="{{ k }}" value="{{ v|e }}">
+                {% endfor %}
+
+                <button type="submit" class="btn-primary">
+                    Guardar reporte
+                </button>
+
+                <a href="javascript:history.back()" class="btn-secondary">
+                    Volver a editar
+                </a>
+            </form>
+
+        {% elif modo_admin %}
+    <a href="{{ url_for('lista_reportes') }}" class="btn-secondary">
+        Volver a reportes
+    </a>
+
+    <a href="{{ url_for('descargar_reporte_pdf', id_reporte=datos.id_reporte) }}"
+   class="btn-primary">
+    Descargar PDF
+</a>
+
+        {% else %}
+            <!-- (Por seguridad, el usuario no debería entrar aquí) -->
+            <a href="{{ url_for('lista_reportes') }}" class="btn-secondary">
+                Volver
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

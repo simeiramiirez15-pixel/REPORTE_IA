@@ -1,0 +1,160 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+
+<h2 class="titulo-seccion">Listado de reportes</h2>
+
+<!-- ================= FILTROS (GET) ================= -->
+<form method="GET" action="{{ url_for('lista_reportes') }}" class="filtros-card">
+
+    <div class="filtros-grid">
+        <div class="campo">
+            <label>Buscar</label>
+            <input type="text"
+                   name="buscar"
+                   value="{{ request.args.get('buscar','') }}"
+                   placeholder="Buscar por palabra...">
+        </div>
+
+        <div class="campo">
+            <label>Estatus</label>
+            <select name="estatus">
+                <option value="">Todos</option>
+                <option value="no iniciado" {% if request.args.get('estatus')=='no iniciado' %}selected{% endif %}>No iniciado</option>
+                <option value="en proceso" {% if request.args.get('estatus')=='en proceso' %}selected{% endif %}>En proceso</option>
+                <option value="finalizado" {% if request.args.get('estatus')=='finalizado' %}selected{% endif %}>Finalizado</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Fecha inicio</label>
+            <input type="date"
+                   name="fecha_inicio"
+                   value="{{ request.args.get('fecha_inicio','') }}">
+        </div>
+
+        <div class="campo">
+            <label>Fecha fin</label>
+            <input type="date"
+                   name="fecha_fin"
+                   value="{{ request.args.get('fecha_fin','') }}">
+        </div>
+    </div>
+
+    <div class="acciones-busqueda">
+        <button type="submit" class="btn-primary">🔍 Buscar</button>
+        <a href="{{ url_for('lista_reportes') }}" class="btn-secondary">Limpiar</a>
+    </div>
+</form>
+
+<!-- ================= EXPORTACIÓN (POST) ================= -->
+<form method="POST"
+      action="{{ url_for('descargar_reportes_pdf_masivo') }}"
+      id="formExportar">
+
+<!-- filtros activos -->
+<input type="hidden" name="filtro_buscar" value="{{ request.args.get('buscar','') }}">
+<input type="hidden" name="filtro_estatus" value="{{ request.args.get('estatus','') }}">
+<input type="hidden" name="filtro_fecha_inicio" value="{{ request.args.get('fecha_inicio','') }}">
+<input type="hidden" name="filtro_fecha_fin" value="{{ request.args.get('fecha_fin','') }}">
+<input type="hidden" name="nombre_pdf" id="nombre_pdf">
+
+<div class="tabla-responsive">
+<table class="tabla-reportes">
+    <thead>
+        <tr>
+            <th><input type="checkbox" id="checkTodos"></th>
+            <th>Fecha</th>
+            <th>Área / Planta</th>
+            <th>Novedad</th>
+            <th>Responsable</th>
+            <th>Plazo</th>
+            <th>Estatus</th>
+            <th>Apoyo</th>
+            <th>Ver</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for r in reportes %}
+        {% set s = (r['status_problema'] or '').lower() %}
+        <tr>
+            <td>
+                <input type="checkbox"
+                       name="ids[]"
+                       value="{{ r['id'] }}"
+                       class="check-reporte">
+            </td>
+
+            <td>{{ r.fecha_hora.strftime("%d/%m/%Y") }}</td>
+            <td>{{ r.planta_area }}</td>
+            <td>{{ r.novedad[:50] }}{% if r.novedad|length > 50 %}…{% endif %}</td>
+            <td>{{ r.responsable_problema or "—" }}</td>
+            <td>{{ r.plazo_problema or "—" }}</td>
+
+            <td>
+                <span class="badge
+                    {% if 'critico' in s %}badge-critico
+                    {% elif 'proceso' in s %}badge-proceso
+                    {% elif 'finalizado' in s or 'resuelto' in s %}badge-finalizado
+                    {% else %}badge-vacio{% endif %}">
+                    {{ r.status_problema or "—" }}
+                </span>
+            </td>
+
+            <td>{{ r.apoyo_requerido or "—" }}</td>
+
+            <td>
+                <a href="{{ url_for('ver_reporte_admin', id=r.id) }}"
+                   class="btn-ver">👁</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<div class="acciones-exportar">
+    <button type="submit" class="btn-primary" id="btnExportar" disabled>
+        📄 Exportar (0)
+    </button>
+
+    <button type="submit"
+            class="btn-secondary"
+            name="modo_exportacion"
+            value="filtrados">
+        📄 Exportar TODO lo filtrado
+    </button>
+</div>
+
+</form>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+const checkTodos = document.getElementById("checkTodos");
+const checks = document.querySelectorAll(".check-reporte");
+const btnExportar = document.getElementById("btnExportar");
+
+function actualizarContador() {
+    const total = document.querySelectorAll(".check-reporte:checked").length;
+    btnExportar.textContent = `📄 Exportar (${total})`;
+    btnExportar.disabled = total === 0;
+}
+
+checkTodos.addEventListener("change", () => {
+    checks.forEach(c => c.checked = checkTodos.checked);
+    actualizarContador();
+});
+
+checks.forEach(c => c.addEventListener("change", actualizarContador));
+actualizarContador();
+</script>
+
+<style>
+input[type="date"] {
+    font-family: Arial, sans-serif;
+}
+</style>
+
+{% endblock %}

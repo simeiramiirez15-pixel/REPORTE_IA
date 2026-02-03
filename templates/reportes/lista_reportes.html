@@ -1,0 +1,78 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Reportes</h1>
+
+<!-- FILTROS -->
+<div class="card filtros">
+    <form method="GET" class="filtro-form">
+        <label>Día
+            <input type="date" name="dia">
+        </label>
+
+        <label>Mes
+            <input type="month" name="mes">
+        </label>
+
+        <label>Año
+            <input type="number" name="anio" value="2025">
+        </label>
+
+        <label>Área / Novedad
+            <input type="text" name="busqueda">
+        </label>
+
+        <div class="acciones">
+            <button class="btn btn-primary">Buscar</button>
+            <a href="{{ url_for('lista_reportes') }}" class="btn btn-secondary">Limpiar</a>
+
+            <!-- 🔧 CAMBIO: ruta correcta -->
+            <a href="{{ url_for('crear_reporte_usuario') }}" class="btn btn-success">
+                ＋ Nuevo reporte
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- TABLA -->
+<div class="card">
+    <table class="tabla-reportes">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Área</th>
+                <th>Novedad</th>
+                <th>Problema</th>
+                <th>Necesidad</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        {% if reportes %}
+            {% for r in reportes %}
+            <tr>
+                <td>{{ r.fecha_hora.strftime("%d/%m/%Y") }}</td>
+                <td>{{ r.planta_area }}</td>
+                <td>{{ r.novedad_dia[:50] }}{% if r.novedad_dia|length > 50 %}…{% endif %}</td>
+                <td>{{ r.responsable_problema or "—" }}</td>
+                <td>{{ r.necesidad_apoyo or "—" }}</td>
+                <td class="estado {{ r.problema_status|lower|replace(' ','-') }}">
+                    {{ r.problema_status }}
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6" class="sin-datos">No hay reportes</td>
+            </tr>
+        {% endif %}
+
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+

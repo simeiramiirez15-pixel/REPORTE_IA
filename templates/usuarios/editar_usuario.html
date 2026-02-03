@@ -1,0 +1,81 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Editar usuario{% endblock %}
+{% block content %}
+
+<h2 class="titulo-seccion">Editar usuario</h2>
+
+<form method="POST" class="card">
+
+    <div class="form-row">
+
+        <div class="form-group">
+            <label>Correo</label>
+            <input type="email" name="correo"
+                   value="{{ usuario.correo }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Nombre</label>
+            <input name="nombre"
+                   value="{{ usuario.nombre }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Apellido paterno</label>
+            <input name="appaterno"
+                   value="{{ usuario.appaterno }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Apellido materno</label>
+            <input name="apmaterno"
+                   value="{{ usuario.apmaterno }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>RFC</label>
+            <input name="rfc"
+                   maxlength="13"
+                   value="{{ usuario.rfc }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Fecha ingreso</label>
+            <input type="date"
+                   name="fecha_ingreso"
+                   value="{{ usuario.fecha_ingreso }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Rol</label>
+            <select name="rol" required>
+                <option value="admin" {% if usuario.rol == 'admin' %}selected{% endif %}>Administrador</option>
+                <option value="usuario" {% if usuario.rol == 'usuario' %}selected{% endif %}>Usuario</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nueva contraseña (opcional)</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Dejar vacío para no cambiar">
+        </div>
+
+    </div>
+
+    <div style="margin-top:20px; text-align:right;">
+        <button class="btn-primary">Guardar cambios</button>
+        <a href="{{ url_for('lista_usuarios') }}" class="btn-secondary">
+            Cancelar
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

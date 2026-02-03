@@ -1,0 +1,136 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Vista previa del reporte{% endblock %}
+
+{% block content %}
+
+<div class="card reporte-preview">
+
+    <!-- ENCABEZADO -->
+    <div style="display:flex; align-items:center; gap:20px">
+        <img src="{{ url_for('static', filename='img/logo_oleopalma.png') }}" height="60" alt="OLEOPALMA">
+        <h2 style="margin:0">REPORTE DIARIO</h2>
+    </div>
+
+    <hr>
+
+    <!-- DATOS GENERALES -->
+    <p><b>Área / Planta:</b> {{ r.planta_area }}</p>
+    <p>
+        <b>Fecha:</b> {{ r.fecha_hora.strftime("%d/%m/%Y") }}
+        &nbsp;&nbsp;
+        <b>Hora:</b> {{ r.fecha_hora.strftime("%H:%M") }}
+    </p>
+
+    <!-- ================= TABLA REPORTE ================= -->
+    <table class="tabla-reporte">
+
+        <!-- ================= 1. NOVEDAD ================= -->
+        <tr class="seccion">
+            <th colspan="2">1. Novedad del día</th>
+        </tr>
+        <tr>
+            <th>Descripción</th>
+            <td>{{ r.novedad or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Observaciones</th>
+            <td>{{ r.observaciones or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Acciones implementadas</th>
+            <td>{{ r.acciones_novedad or "—" }}</td>
+        </tr>
+
+        <!-- ================= 2. PROBLEMA ================= -->
+        <tr class="seccion">
+            <th colspan="2">2. Problema presentado</th>
+        </tr>
+        <tr>
+            <th>Descripción</th>
+            <td>{{ r.problema or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Causa</th>
+            <td>{{ r.causa or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Acciones</th>
+            <td>{{ r.acciones_problema or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Responsable</th>
+            <td>{{ r.responsable_problema or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Plazo</th>
+            <td>{{ r.plazo_problema or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Estatus</th>
+            <td>
+    {% set s = (r.status_problema or "").lower() %}
+    <span class="status
+        {% if 'critico' in s %}status-critico
+        {% elif 'proceso' in s %}status-proceso
+        {% elif 'resuelto' in s or 'cerrado' in s %}status-resuelto
+        {% else %}status-vacio{% endif %}
+    ">
+        {{ r.status_problema or "—" }}
+    </span>
+</td>
+
+        </tr>
+
+        <!-- ================= 3. NECESIDADES ================= -->
+        <tr class="seccion">
+            <th colspan="2">3. Necesidades</th>
+        </tr>
+        <tr>
+            <th>Descripción</th>
+            <td>{{ r.necesidad or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Impacto esperado</th>
+            <td>{{ r.impacto_esperado or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Apoyo requerido</th>
+            <td>{{ r.apoyo_requerido or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Responsable</th>
+            <td>{{ r.responsable_necesidad or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Plazo</th>
+            <td>{{ r.plazo_necesidad or "—" }}</td>
+        </tr>
+        <tr>
+            <th>Estatus</th>
+           <td>
+    {% set s = (r.status_problema or "").lower() %}
+    <span class="status
+        {% if 'critico' in s %}status-critico
+        {% elif 'proceso' in s %}status-proceso
+        {% elif 'resuelto' in s or 'cerrado' in s %}status-resuelto
+        {% else %}status-vacio{% endif %}
+    ">
+        {{ r.status_problema or "—" }}
+    </span>
+</td>
+
+        </tr>
+
+    </table>
+
+    <!-- BOTÓN PDF -->
+    <div style="margin-top:25px; text-align:right">
+        <a href="{{ url_for('descargar_reporte_pdf', id=r.id) }}"
+           class="btn-primary btn-pdf">
+            📄 Descargar PDF
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

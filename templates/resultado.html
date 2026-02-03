@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resultado</title>
+</head>
+<body>
+
+<h2>Reporte generado</h2>
+
+{% for bloque in bloques %}
+    <h3>Registro {{ loop.index }}</h3>
+    <ul>
+    {% for item in bloque %}
+        <li>
+            <strong>{{ item.pregunta }}</strong><br>
+            Respuesta: {{ item.resumen }}<br>
+            Estado: {{ item.estado }}
+        </li>
+    {% endfor %}
+    </ul>
+{% endfor %}
+
+<a href="/descargar">Descargar PDF</a>
+
+</body>
+</html>

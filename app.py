@@ -52,10 +52,11 @@ tool = language_tool_python.LanguageTool('es')
 # =========================
 def get_db_connection():
     return psycopg2.connect(
-        host="localhost",
-        database="OLEOPALMA",
-        user="postgres",
-        password="12345678",
+        host=os.getenv("DB_HOST"),
+        database=os.getenv("DB_NAME"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        port=os.getenv("DB_PORT", 5432),
         cursor_factory=RealDictCursor
     )
 

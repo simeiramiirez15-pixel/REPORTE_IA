@@ -12,3 +12,4 @@ psycopg2-binary
 Flask
 gunicorn
 psycopg2-binary
+language-tool-python
